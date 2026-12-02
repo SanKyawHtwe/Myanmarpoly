@@ -1,0 +1,100 @@
+// Board data for Myanmar Monopoly.
+// All amounts are in THOUSANDS of Kyat (60 = 60,000 Ks). The UI formats them.
+
+export const GROUPS = {
+  brown:     { color: '#8B4513', house: 50 },
+  lightblue: { color: '#7fcdee', house: 50 },
+  pink:      { color: '#d93a96', house: 100 },
+  orange:    { color: '#f7941d', house: 100 },
+  red:       { color: '#e0262f', house: 150 },
+  yellow:    { color: '#f5d90a', house: 150 },
+  green:     { color: '#1fa356', house: 200 },
+  darkblue:  { color: '#1d5fb3', house: 200 },
+};
+
+const P = (name, group, price, rent) => ({ type: 'property', name, group, price, rent });
+const STATION = name => ({ type: 'station', name, price: 200 });
+
+// rent = [base, 1 house, 2 houses, 3 houses, 4 houses, hotel]
+export const SPACES = [
+  { type: 'go', name: 'GO' },
+  P('Lashio', 'brown', 60, [2, 10, 30, 90, 160, 250]),
+  { type: 'chest', name: 'Commu\u00ADnity Chest' },
+  P('Myitkyina', 'brown', 60, [4, 20, 60, 180, 320, 450]),
+  { type: 'tax', name: 'Income Tax', amount: 200 },
+  STATION('Yangon Central Station'),
+  P('Sittwe', 'lightblue', 100, [6, 30, 90, 270, 400, 550]),
+  { type: 'chance', name: 'Chance' },
+  P('Pathein', 'lightblue', 100, [6, 30, 90, 270, 400, 550]),
+  P('Dawei', 'lightblue', 120, [8, 40, 100, 300, 450, 600]),
+  { type: 'jail', name: 'Jail / Visiting' },
+  P('Hpa-An', 'pink', 140, [10, 50, 150, 450, 625, 750]),
+  { type: 'utility', name: 'Electric Power', price: 150 },
+  P('Mawlamyine', 'pink', 140, [10, 50, 150, 450, 625, 750]),
+  P('Taunggyi', 'pink', 160, [12, 60, 180, 500, 700, 900]),
+  STATION('Mandalay Central Station'),
+  P('Pyin Oo Lwin', 'orange', 180, [14, 70, 200, 550, 750, 950]),
+  { type: 'chest', name: 'Commu\u00ADnity Chest' },
+  P('Kalaw', 'orange', 180, [14, 70, 200, 550, 750, 950]),
+  P('Inle Lake', 'orange', 200, [16, 80, 220, 600, 800, 1000]),
+  { type: 'parking', name: 'Free Parking' },
+  P('Mrauk U', 'red', 220, [18, 90, 250, 700, 875, 1050]),
+  { type: 'chance', name: 'Chance' },
+  P('Ngapali Beach', 'red', 220, [18, 90, 250, 700, 875, 1050]),
+  P('Golden Rock', 'red', 240, [20, 100, 300, 750, 925, 1100]),
+  STATION('Thazi Junction'),
+  P('Nay Pyi Taw', 'yellow', 260, [22, 110, 330, 800, 975, 1150]),
+  P('Bago', 'yellow', 260, [22, 110, 330, 800, 975, 1150]),
+  { type: 'utility', name: 'Water Supply', price: 150 },
+  P('Mandalay Hill', 'yellow', 280, [24, 120, 360, 850, 1025, 1200]),
+  { type: 'gotojail', name: 'Go To Jail' },
+  P('Mandalay Palace', 'green', 300, [26, 130, 390, 900, 1100, 1275]),
+  P('Bagan', 'green', 300, [26, 130, 390, 900, 1100, 1275]),
+  { type: 'chest', name: 'Commu\u00ADnity Chest' },
+  P('Inya Lake', 'green', 320, [28, 150, 450, 1000, 1200, 1400]),
+  STATION('Pyay Station'),
+  { type: 'chance', name: 'Chance' },
+  P('Sule Pagoda', 'darkblue', 350, [35, 175, 500, 1100, 1300, 1500]),
+  { type: 'tax', name: 'Luxury Tax', amount: 100 },
+  P('Shwedagon Pagoda', 'darkblue', 400, [50, 200, 600, 1400, 1700, 2000]),
+];
+
+// kind: money | move | back | nearest | jail | jailCard | repairs | each
+export const CHANCE = [
+  { text: 'Advance to GO. Collect 200,000 Ks.', kind: 'move', to: 0 },
+  { text: 'Pilgrimage! Advance to Shwedagon Pagoda.', kind: 'move', to: 39 },
+  { text: 'Boat trip! Advance to Inle Lake. If you pass GO, collect 200,000 Ks.', kind: 'move', to: 19 },
+  { text: 'Climb to Golden Rock. If you pass GO, collect 200,000 Ks.', kind: 'move', to: 24 },
+  { text: 'Take the bus to Hpa-An. If you pass GO, collect 200,000 Ks.', kind: 'move', to: 11 },
+  { text: 'Catch the next train! Advance to the nearest station. If it is owned, pay double rent.', kind: 'nearest', target: 'station' },
+  { text: 'Express train! Advance to the nearest station. If it is owned, pay double rent.', kind: 'nearest', target: 'station' },
+  { text: 'Power cut! Advance to the nearest utility. If it is owned, pay 10× your dice roll.', kind: 'nearest', target: 'utility' },
+  { text: 'Your ruby sale in Mogok pays 50,000 Ks.', kind: 'money', amount: 50 },
+  { text: 'Get Out of Jail Free. Keep this card until you need it.', kind: 'jailCard' },
+  { text: 'You missed your bus. Go back 3 spaces.', kind: 'back', steps: 3 },
+  { text: 'Go directly to Jail. Do not pass GO.', kind: 'jail' },
+  { text: 'Monsoon damage! Pay 25,000 Ks per house and 100,000 Ks per hotel.', kind: 'repairs', house: 25, hotel: 100 },
+  { text: 'Speeding on the Yangon–Mandalay Expressway. Pay 15,000 Ks.', kind: 'money', amount: -15 },
+  { text: 'Ride the Circular Train. Advance to Yangon Central Station.', kind: 'move', to: 5 },
+  { text: 'You are elected village headman. Pay each player 50,000 Ks.', kind: 'each', amount: -50 },
+  { text: 'Your teak business pays off. Collect 150,000 Ks.', kind: 'money', amount: 150 },
+];
+
+export const CHEST = [
+  { text: 'Advance to GO. Collect 200,000 Ks.', kind: 'move', to: 0 },
+  { text: 'Bank error in your favour. Collect 200,000 Ks.', kind: 'money', amount: 200 },
+  { text: 'Clinic fees. Pay 50,000 Ks.', kind: 'money', amount: -50 },
+  { text: 'You sold jade at the market. Collect 50,000 Ks.', kind: 'money', amount: 50 },
+  { text: 'Get Out of Jail Free. Keep this card until you need it.', kind: 'jailCard' },
+  { text: 'Go directly to Jail. Do not pass GO.', kind: 'jail' },
+  { text: 'Thingyan festival bonus! Collect 100,000 Ks.', kind: 'money', amount: 100 },
+  { text: 'Tax refund. Collect 20,000 Ks.', kind: 'money', amount: 20 },
+  { text: 'It is your birthday! Collect 10,000 Ks from every player.', kind: 'each', amount: 10 },
+  { text: 'Life insurance matures. Collect 100,000 Ks.', kind: 'money', amount: 100 },
+  { text: 'Donation for the pagoda festival. Pay 100,000 Ks.', kind: 'money', amount: -100 },
+  { text: 'School fees. Pay 50,000 Ks.', kind: 'money', amount: -50 },
+  { text: 'Tour-guide fee. Collect 25,000 Ks.', kind: 'money', amount: 25 },
+  { text: 'Road repairs: pay 40,000 Ks per house and 115,000 Ks per hotel.', kind: 'repairs', house: 40, hotel: 115 },
+  { text: 'Second prize in a longyi design contest. Collect 10,000 Ks.', kind: 'money', amount: 10 },
+  { text: 'You inherit 100,000 Ks.', kind: 'money', amount: 100 },
+];

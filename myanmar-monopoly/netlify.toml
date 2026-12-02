@@ -1,0 +1,9 @@
+# Static site, no build step. Netlify serves this folder as-is.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
