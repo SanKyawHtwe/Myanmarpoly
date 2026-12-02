@@ -9,5 +9,5 @@ export const firebaseConfig = {
   projectId: "myanmarpoly-9e4ce",
   storageBucket: "myanmarpoly-9e4ce.firebasestorage.app",
   messagingSenderId: "96333413931",
-  appId: "1:96333413931:web:4e46c333ab8b8bfaf4f46e"
+  appId: "1:96333413931:web:4e46c333ab8b8bfaf4f46e",
 };
